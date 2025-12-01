@@ -1,0 +1,17 @@
+# Node
+node_modules
+npm-debug.log
+yarn.lock
+pnpm-lock.yaml
+
+# Build do frontend gerado pelo Vite (já está copiado pro backend/public)
+frontend/dist
+
+# Ambiente
+.env
+.env.local
+.env.*.local
+
+# Sistema
+.DS_Store
+Thumbs.db

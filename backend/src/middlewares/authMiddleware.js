@@ -1,0 +1,27 @@
+import jwt from "jsonwebtoken";
+
+export function authMiddleware(req, res, next) {
+  const authHeader = req.headers.authorization;
+
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res
+      .status(401)
+      .json({ message: "Token de autenticação não informado." });
+  }
+
+  const token = authHeader.substring(7);
+
+  try {
+    const payload = jwt.verify(token, process.env.JWT_SECRET || "dev-secret");
+
+    req.user = {
+      id: payload.id,
+      email: payload.email,
+    };
+
+    next();
+  } catch (err) {
+    console.error("[AUTH] Erro ao validar token:", err);
+    return res.status(401).json({ message: "Token inválido ou expirado." });
+  }
+}
